@@ -47,3 +47,31 @@ python tests/test_selftests.py   # 또는 python -m pytest tests
 
 ## 라이선스
 MIT
+
+## English
+
+`ko-content-lint` checks Korean narration and subtitle scripts before recording. It uses only the Python standard library and needs no model or API key.
+
+| Tool | What it does |
+|---|---|
+| `pronounce_ko.py` | Finds numbers, units, symbols, and abbreviations that text-to-speech may pronounce incorrectly. It suggests Korean readings and leaves uncertain words for human review. |
+| `script_clean.py` | Finds and fixes script formatting that can disrupt speech or subtitles, such as quotes, symbols, missing spaces, and redundant glosses. It reports ambiguous URLs without silently replacing them. |
+| `narration_tone_audit.py` | Checks narration against style rules R1–R26 and exits with code 1 if any rule fails. |
+| `narration_structure_audit.py` | Reports advisory signals about story structure; its scores are not a publication gate. |
+| `cite_exact.py` | Checks whether quoted text appears in a source, allowing for formatting differences. A match does not establish that the claim is true. |
+
+Run the tools from the repository root:
+
+```bash
+python ko_content_lint/script_clean.py script.txt
+python ko_content_lint/pronounce_ko.py script.txt
+python ko_content_lint/narration_tone_audit.py script.txt
+python ko_content_lint/narration_structure_audit.py script.txt
+python ko_content_lint/cite_exact.py --인용 '“quoted text”' --원문 source.txt
+```
+
+Run all built-in self-tests:
+
+```bash
+python tests/test_selftests.py
+```
